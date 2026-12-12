@@ -1,0 +1,17 @@
+name: Ingest official posts
+
+# 3時間ごとの取得は Supabase の pg_cron（ジョブ名 suki-log-ingest）から呼ぶ。
+# GitHub の schedule は時刻どおりに動かず、1日1〜3回しか動いていなかったため、ここは手動で動かすときだけ使う
+on:
+  workflow_dispatch: {}
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /api/ingest
+        run: |
+          curl -sf -X POST "${{ secrets.APP_URL }}/api/ingest" \
+            -H "Authorization: Bearer ${{ secrets.INGEST_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{}'
