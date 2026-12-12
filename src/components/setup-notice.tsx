@@ -8,7 +8,7 @@ export function SetupNotice() {
         <code className="rounded bg-muted px-1 py-0.5 text-meta">.env.local</code>{" "}
         に <code className="rounded bg-muted px-1 py-0.5 text-meta">NEXT_PUBLIC_SUPABASE_URL</code>{" "}
         と <code className="rounded bg-muted px-1 py-0.5 text-meta">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>{" "}
-        を設定してください。詳しい手順は README.md を参照してください。
+        を設定してください。必要な値は .env.local.example にあります。
       </p>
     </div>
   );
